@@ -1,0 +1,584 @@
+@use "sass:color";
+
+$pink: #ff1493;
+$pink-light: #ff69b4;
+$pink-deep: #c71585;
+$ink: #111214;
+$surface: #1a1b1f;
+$muted: #94a3b8;
+$border: rgba(255, 255, 255, 0.09);
+
+@keyframes soft-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba($pink, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 24px rgba($pink, 0.2);
+  }
+}
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #e5e7eb;
+  background: $ink;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: $ink;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba($pink, 0.05), transparent 260px),
+    $ink;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+}
+
+.page-shell {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.site-header {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.menu-toggle {
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.menu-icon {
+  display: grid;
+  width: 18px;
+  gap: 4px;
+
+  span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transition: transform 180ms ease, opacity 180ms ease;
+  }
+}
+
+.menu-toggle.is-open {
+  border-color: rgba($pink, 0.65);
+  background: rgba($pink, 0.12);
+
+  .menu-icon span {
+    &:first-child {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    &:nth-child(2) {
+      opacity: 0;
+    }
+
+    &:last-child {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+  }
+}
+
+.mobile-nav {
+  transform-origin: top;
+}
+
+.mobile-nav.is-open {
+  animation: menu-drop 180ms ease-out both;
+}
+
+.mobile-quick-actions {
+  display: none;
+}
+
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-heading {
+  h2 {
+    margin-top: 8px;
+    font-size: 2.25rem;
+    line-height: 1.1;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    color: #fff;
+  }
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $pink;
+}
+
+.card {
+  border: 1px solid $border;
+  border-radius: 1rem;
+  background: $surface;
+  padding: 1.25rem;
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba($pink, 0.35);
+    background-color: color.adjust($surface, $lightness: 2%);
+    box-shadow: 0 14px 36px rgba($pink-deep, 0.08);
+  }
+}
+
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.65rem;
+  padding: 0.75rem 1.15rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.button-primary {
+  border: 1px solid $pink;
+  background: $pink;
+  color: #fff;
+  animation: soft-glow 3.2s ease-in-out infinite;
+
+  &:hover {
+    border-color: $pink-light;
+    background: $pink-light;
+    box-shadow: 0 8px 26px rgba($pink, 0.24);
+  }
+}
+
+.button-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+
+  &:hover {
+    border-color: rgba($pink-light, 0.7);
+    background: rgba($pink, 0.1);
+  }
+}
+
+.spec-table {
+  thead {
+    background: #202125;
+  }
+
+  th,
+  td {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1rem 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    color: #cbd5e1;
+  }
+
+  th {
+    color: #fff;
+    font-weight: 800;
+  }
+
+  thead th {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    color: $muted;
+  }
+
+  tbody {
+    tr {
+      &:last-child {
+        th,
+        td {
+          border-bottom: 0;
+        }
+      }
+
+      &:nth-child(even) {
+        background: rgba(255, 255, 255, 0.018);
+      }
+    }
+  }
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.form-input {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.55rem;
+  background: $ink;
+  padding: 0.75rem 0.85rem;
+  color: #fff;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+
+  &:focus {
+    border-color: $pink;
+    box-shadow: 0 0 0 3px rgba($pink, 0.14);
+  }
+}
+
+.form-error {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  color: $pink-light;
+}
+
+.footer-link {
+  color: $muted;
+  transition: color 150ms ease;
+
+  &:hover {
+    color: $pink-light;
+  }
+}
+
+.page-shell > .grid > a,
+nav a,
+button {
+  &:focus-visible {
+    outline: 2px solid $pink-light;
+    outline-offset: 3px;
+  }
+}
+
+@media (min-width: 375px) {
+  .page-shell {
+    padding-inline: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  .page-shell {
+    padding-inline: 32px;
+  }
+
+  .section-heading h2 {
+    font-size: 3rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-shell {
+    padding-inline: 40px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .page-shell {
+    padding-inline: 48px;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    background:
+      radial-gradient(ellipse at 50% 0, rgba($pink, 0.07), transparent 340px),
+      $ink;
+  }
+
+  .page-shell {
+    padding-inline: 20px;
+  }
+
+  main section {
+    padding-block: 3.5rem;
+    scroll-margin-top: 5.5rem;
+  }
+
+  .hero-section {
+    padding-block: 0;
+  }
+
+  .hero-content {
+    min-height: 0;
+    gap: 2rem;
+    padding-top: 3.25rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .hero-copy > p:first-child {
+    margin-bottom: 1rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.35rem, 11vw, 3.5rem);
+    line-height: 1;
+  }
+
+  .hero-copy > p:nth-of-type(2) {
+    margin-top: 1rem;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .hero-copy > div {
+    margin-top: 1.5rem;
+    gap: 0.65rem;
+
+    .button {
+      width: 100%;
+      min-height: 50px;
+    }
+  }
+
+  .hero-content > .grid {
+    gap: 1px;
+    border-radius: 1rem;
+
+    > div {
+      min-height: 6rem;
+      padding: 1rem;
+    }
+
+    strong {
+      font-size: 0.95rem;
+    }
+  }
+
+  .mobile-nav.is-open {
+    position: absolute;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 1rem 1.25rem 1.25rem;
+    border-color: rgba($pink, 0.2);
+    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .mobile-nav-backdrop {
+    position: fixed;
+    z-index: 1;
+    inset: calc(4rem + env(safe-area-inset-top, 0px)) 0 0;
+    width: 100%;
+    border: 0;
+    background: rgba(0, 0, 0, 0.58);
+    backdrop-filter: blur(3px);
+  }
+
+  .mobile-nav-link {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    padding-inline: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.025);
+
+    &[aria-current="location"] {
+      border-color: rgba($pink, 0.5);
+      background: rgba($pink, 0.1);
+      color: $pink-light;
+    }
+
+    &:active {
+      border-color: rgba($pink, 0.5);
+      background: rgba($pink, 0.12);
+    }
+  }
+
+  .section-heading h2 {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+  }
+
+  .eyebrow {
+    letter-spacing: 0.12em;
+  }
+
+  .card {
+    padding: 1.1rem;
+    border-radius: 0.9rem;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+
+  .spec-table th,
+  .spec-table td {
+    font-size: 0.9rem;
+  }
+
+  .form-input {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  textarea.form-input {
+    min-height: 132px;
+  }
+
+  .mobile-quick-actions {
+    position: fixed;
+    z-index: 40;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 0.55rem;
+    padding: 0.45rem;
+    border-radius: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba($ink, 0.94);
+    box-shadow: 0 8px 26px rgba($pink-deep, 0.32);
+    backdrop-filter: blur(12px);
+  }
+
+  .mobile-quick-actions a {
+    display: flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.65rem;
+    color: #fff;
+    font-size: 0.88rem;
+    font-weight: 800;
+    transition: background-color 160ms ease, transform 160ms ease;
+
+    &:active {
+      transform: scale(0.985);
+    }
+  }
+
+  .mobile-quick-specs {
+    border: 1px solid rgba($pink-light, 0.35);
+    background: rgba($pink, 0.08);
+
+    &:active {
+      background: rgba($pink, 0.18);
+    }
+  }
+
+  .mobile-quick-contact {
+    border: 1px solid $pink;
+    background: $pink;
+
+    &:active {
+      background: $pink-light;
+    }
+  }
+
+  .spec-table,
+  .spec-table tbody,
+  .spec-table tr,
+  .spec-table th,
+  .spec-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .spec-table thead {
+    display: none;
+  }
+
+  .spec-table tbody {
+    padding: 0.5rem;
+  }
+
+  .spec-table tr {
+    margin: 0.5rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.75rem;
+    background: $surface;
+  }
+
+  .spec-table tbody tr + tr {
+    margin-top: 0.6rem;
+  }
+
+  .spec-table tbody {
+    th,
+    td {
+      border: 0;
+      padding: 0.55rem 0.8rem;
+    }
+
+    th {
+      padding-bottom: 0.15rem;
+    }
+
+    td {
+      padding-top: 0.15rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
