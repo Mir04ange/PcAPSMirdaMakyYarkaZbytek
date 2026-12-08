@@ -4,6 +4,7 @@ export type DocumentItem = {
   fileType: string
   href?: string
   available: boolean
+  external?: boolean
 }
 
 export const documents: DocumentItem[] = [
@@ -31,11 +32,11 @@ export const documents: DocumentItem[] = [
   },
   {
     title: 'Ovladače a software',
-    description: 'Odkazový dokument pro oficiální balíček ovladačů po doplnění výrobce.',
+    description: 'Otevře oficiální stránku podpory MSI, kde lze vyhledat ovladače a software pro produkt.',
     fileType: 'Software',
-    // TODO: Nahraď skutečným souborem nebo potvrzeným externím odkazem.
-    href: '/documents/msi-cubi-5-ovladace-software.pdf',
-    available: false,
+    href: 'https://www.msi.com/Business-Productivity-PC/Cubi-5-1M/support',
+    available: true,
+    external: true,
   },
   {
     title: 'Prohlášení o shodě',

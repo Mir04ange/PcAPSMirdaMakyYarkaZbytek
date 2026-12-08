@@ -26,10 +26,13 @@ export default function DownloadsSection() {
               {document.available && document.href ? (
                 <a
                   href={document.href}
-                  download
+                  {...(document.external
+                    ? { target: '_blank', rel: 'noreferrer' }
+                    : { download: true })}
                   className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-lg border border-[#ff1493]/50 px-4 py-2 text-sm font-bold text-white hover:border-[#ff1493] hover:bg-[#ff1493]"
                 >
-                  Stáhnout PDF <span aria-hidden="true">↓</span>
+                  {document.external ? 'Otevřít podporu MSI' : 'Stáhnout PDF'}
+                  <span aria-hidden="true">{document.external ? '↗' : '↓'}</span>
                 </a>
               ) : (
                 <span className="mt-6 inline-flex min-h-11 w-fit items-center rounded-lg border border-white/10 px-4 py-2 text-sm font-semibold text-slate-500">

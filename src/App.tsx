@@ -13,7 +13,7 @@ export default function App() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <HeroSection />
         <BenefitsSection />
         <UsageSection />

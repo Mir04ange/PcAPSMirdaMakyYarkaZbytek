@@ -53,6 +53,11 @@ export default function ContactForm() {
       window.location.href = `mailto:blemir02@gasos-ro.cz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     } else {
       setSent(false)
+      const firstInvalidFieldName = Object.keys(nextErrors)[0]
+      const firstInvalidField = firstInvalidFieldName
+        ? form.querySelector<HTMLElement>(`[name="${firstInvalidFieldName}"]`)
+        : null
+      firstInvalidField?.focus()
     }
   }
 
@@ -74,13 +79,13 @@ export default function ContactForm() {
           <form className="card grid gap-5 sm:grid-cols-2" onSubmit={handleSubmit} noValidate>
             <div>
               <label className="form-label" htmlFor="name">Jméno *</label>
-              <input className="form-input" id="name" name="name" type="text" autoComplete="name" />
-              {errors.name && <p className="form-error" role="alert">{errors.name}</p>}
+              <input className="form-input" id="name" name="name" type="text" autoComplete="name" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-error' : undefined} />
+              {errors.name && <p className="form-error" id="name-error" role="alert">{errors.name}</p>}
             </div>
             <div>
               <label className="form-label" htmlFor="email">E-mail *</label>
-              <input className="form-input" id="email" name="email" type="email" autoComplete="email" />
-              {errors.email && <p className="form-error" role="alert">{errors.email}</p>}
+              <input className="form-input" id="email" name="email" type="email" autoComplete="email" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined} />
+              {errors.email && <p className="form-error" id="email-error" role="alert">{errors.email}</p>}
             </div>
             <div>
               <label className="form-label" htmlFor="phone">Telefon</label>
@@ -92,15 +97,15 @@ export default function ContactForm() {
             </div>
             <div className="sm:col-span-2">
               <label className="form-label" htmlFor="message">Zpráva *</label>
-              <textarea className="form-input min-h-32 resize-y" id="message" name="message" />
-              {errors.message && <p className="form-error" role="alert">{errors.message}</p>}
+              <textarea className="form-input min-h-32 resize-y" id="message" name="message" aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'message-error' : undefined} />
+              {errors.message && <p className="form-error" id="message-error" role="alert">{errors.message}</p>}
             </div>
             <div className="sm:col-span-2">
               <label className="flex items-start gap-3 text-sm leading-6 text-slate-300">
-                <input className="mt-1 h-4 w-4 accent-[#ff1493]" name="consent" type="checkbox" />
+                <input className="mt-1 h-4 w-4 accent-[#ff1493]" name="consent" type="checkbox" aria-invalid={Boolean(errors.consent)} aria-describedby={errors.consent ? 'consent-error' : undefined} />
                 Souhlasím se zpracováním osobních údajů pro účely poptávky.
               </label>
-              {errors.consent && <p className="form-error" role="alert">{errors.consent}</p>}
+              {errors.consent && <p className="form-error" id="consent-error" role="alert">{errors.consent}</p>}
             </div>
             <div className="sm:col-span-2">
               <button type="submit" className="button button-primary">Odeslat poptávku</button>

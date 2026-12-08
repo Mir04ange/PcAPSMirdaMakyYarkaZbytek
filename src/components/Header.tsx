@@ -80,7 +80,7 @@ export default function Header() {
               aria-current={activeSection === link.href.slice(1) ? 'location' : undefined}
               className="mobile-nav-link rounded-md px-3 py-3 text-sm font-semibold text-slate-300 hover:bg-white/5 hover:text-white md:py-2"
             >
-              {link.label}
+              <span className="nav-link-label">{link.label}</span>
             </a>
           ))}
         </div>
