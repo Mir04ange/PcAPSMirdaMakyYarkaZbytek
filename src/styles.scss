@@ -333,6 +333,21 @@ a {
   color: $pink-light;
 }
 
+.form-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
+}
+
 .footer-link {
   color: $muted;
   transition: color 150ms ease;

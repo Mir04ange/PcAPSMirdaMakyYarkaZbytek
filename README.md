@@ -30,4 +30,4 @@ PDF se ukládají do `public/documents/`. Jsou označené jako neoficiální inf
 
 ## Kontakt
 
-Kontaktní formulář ověřuje vstupní údaje a připraví zprávu pro `blemir02@gasos-ro.cz` ve výchozí e-mailové aplikaci. Zprávu je nutné v aplikaci potvrdit; formulář nepoužívá serverové API.
+Kontaktní formulář neprovádí validaci polí a odesílá jejich hodnoty na `blemir02@gasos-ro.cz` přes službu FormSubmit. Při prvním použití může FormSubmit vyžadovat potvrzení adresy příjemce aktivačním e-mailem. FormSubmit je externí služba, proto je její použití uvedeno také v souhlasu formuláře.
