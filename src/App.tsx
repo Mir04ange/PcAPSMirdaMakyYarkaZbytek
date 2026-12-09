@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import Header from './components/Header'
 import HeroSection from './components/HeroSection'
 import BenefitsSection from './components/BenefitsSection'
@@ -11,6 +12,38 @@ import Footer from './components/Footer'
 import ScrollytellingSection from './components/ScrollytellingSection'
 
 export default function App() {
+  useEffect(() => {
+    const revealElements = document.querySelectorAll<HTMLElement>('[data-reveal]')
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+    )
+
+    revealElements.forEach((element) => observer.observe(element))
+
+    const updateCardGlow = (event: PointerEvent) => {
+      const target = (event.currentTarget as HTMLElement)
+      const rect = target.getBoundingClientRect()
+      target.style.setProperty('--mouse-x', `${event.clientX - rect.left}px`)
+      target.style.setProperty('--mouse-y', `${event.clientY - rect.top}px`)
+    }
+
+    const cards = document.querySelectorAll<HTMLElement>('[data-card-glow]')
+    cards.forEach((card) => card.addEventListener('pointermove', updateCardGlow))
+
+    return () => {
+      observer.disconnect()
+      cards.forEach((card) => card.removeEventListener('pointermove', updateCardGlow))
+    }
+  }, [])
+
   return (
     <>
       <a className="skip-link" href="#main-content">Přejít na obsah</a>

@@ -2,24 +2,30 @@ import { documents } from '../data/documents'
 
 export default function DownloadsSection() {
   return (
-    <section id="dokumenty" className="scroll-mt-20 py-20">
+    <section id="dokumenty" className="scroll-mt-20 py-20 downloads-section">
       <div className="page-shell">
-        <div className="section-heading">
+        <div className="section-heading downloads-heading" data-reveal>
+          <span className="section-kicker">Podklady k produktu</span>
           <h2>Dokumenty ke stažení</h2>
+          <p>Vše důležité a ověřené na jednom místě</p>
         </div>
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          {documents.map((document) => (
-            <article key={document.title} className="card flex flex-col justify-between">
+        <div className="mt-10 grid gap-4 md:grid-cols-2 downloads-grid">
+          {documents.map((document, index) => (
+            <article
+              key={document.title}
+              className={`download-card card flex flex-col justify-between ${document.available ? 'is-available' : 'is-unavailable'}`}
+              data-reveal
+              data-card-glow
+            >
               <div>
-                <div className="mb-4 flex items-center justify-between gap-3">
-                  <h3 className="text-base font-bold text-white">{document.title}</h3>
-                  <span className="download-file-type rounded-full px-2.5 py-1 text-xs font-bold">
-                    {document.fileType}
-                  </span>
+                <div className="download-card-top">
+                  <span className="download-index">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="download-file-type">{document.fileType}</span>
                 </div>
-                <p className="text-sm leading-6 text-slate-400">{document.description}</p>
+                <h3>{document.title}</h3>
+                <p>{document.description}</p>
                 {!document.available && (
-                  <p className="download-notice mt-3 text-xs">Oficiální soubor zatím není k dispozici. Odkaz bude doplněn po ověření dokumentu.</p>
+                  <p className="download-notice">Soubor zatím není k dispozici. Budeme ho doplnit po ověření.</p>
                 )}
               </div>
               {document.available && document.href ? (
@@ -28,15 +34,13 @@ export default function DownloadsSection() {
                   {...(document.external
                     ? { target: '_blank', rel: 'noreferrer' }
                     : { download: true })}
-                  className="download-link mt-6 inline-flex min-h-11 w-fit items-center gap-2 px-4 py-2 text-sm font-bold"
+                  className="download-link"
                 >
-                  {document.external ? 'Otevřít podporu MSI' : 'Stáhnout PDF'}
-                  <span aria-hidden="true">{document.external ? '↗' : '↓'}</span>
+                  <span>{document.external ? 'Otevřít podporu MSI' : 'Stáhnout dokument'}</span>
+                  <b aria-hidden="true">{document.external ? '↗' : '↓'}</b>
                 </a>
               ) : (
-                <span className="download-unavailable mt-6 inline-flex min-h-11 w-fit items-center px-4 py-2 text-sm font-semibold">
-                  Nedostupné
-                </span>
+                <span className="download-unavailable">Nedostupné</span>
               )}
             </article>
           ))}

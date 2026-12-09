@@ -19,12 +19,26 @@ export default function ScrollytellingSection() {
     if (!section) return
 
     let frame = 0
+    let progressFrame = 0
+    let targetProgress = 0
+
+    const easeProgress = () => {
+      progressFrame = 0
+      setStoryProgress((current) => {
+        const difference = targetProgress - current
+        if (Math.abs(difference) < 0.001) return targetProgress
+
+        progressFrame = window.requestAnimationFrame(easeProgress)
+        return current + difference * 0.16
+      })
+    }
+
     const updateFromScroll = () => {
       frame = 0
       const rect = section.getBoundingClientRect()
       const scrollableDistance = Math.max(1, rect.height - window.innerHeight)
-      const progress = Math.min(1, Math.max(0, -rect.top / scrollableDistance))
-      setStoryProgress(progress)
+      targetProgress = Math.min(1, Math.max(0, -rect.top / scrollableDistance))
+      if (!progressFrame) progressFrame = window.requestAnimationFrame(easeProgress)
 
       const steps = Array.from(section.querySelectorAll<HTMLElement>('[data-story-step]'))
       let closestIndex = 0
@@ -40,7 +54,7 @@ export default function ScrollytellingSection() {
         }
       })
 
-      setActiveChapter(closestIndex)
+      setActiveChapter((current) => current === closestIndex ? current : closestIndex)
     }
 
     const onScroll = () => {
@@ -55,6 +69,7 @@ export default function ScrollytellingSection() {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
       if (frame) window.cancelAnimationFrame(frame)
+      if (progressFrame) window.cancelAnimationFrame(progressFrame)
     }
   }, [])
 
@@ -126,7 +141,7 @@ export default function ScrollytellingSection() {
             <h2>Technické specifikace</h2>
             <dl className="story-spec-list">
               {specifications.map((specification) => (
-                <div key={specification.parameter}><dt>{specification.parameter}</dt><dd>{specification.value}</dd></div>
+                <div key={specification.parameter} data-card-glow><dt>{specification.parameter}</dt><dd>{specification.value}</dd></div>
               ))}
             </dl>
             <button
