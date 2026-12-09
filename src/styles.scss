@@ -1717,95 +1717,153 @@ main section:nth-of-type(even) {
   color: var(--editorial-ink);
 }
 
-.site-footer {
-  border-top: 1px solid var(--editorial-ink);
-  background: var(--editorial-ink);
+/* End and PDF mobile-first cleanup */
+.story-contact-active .story-visual {
+  display: none !important;
 }
 
-.mobile-quick-actions {
-  border: 1px solid var(--editorial-ink) !important;
-  border-radius: 0 !important;
+.story-contact-active .story-layout {
+  display: block;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.story-contact-active .story-steps {
+  width: 100%;
+}
+
+.story-contact-active .story-contact-step {
+  min-height: 100vh;
+  justify-content: center;
+  border: 0;
+  opacity: 1;
+  padding: 0;
+}
+
+.story-contact-active .story-contact-step > section {
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+  padding: 32px 0 56px;
   background: var(--editorial-paper) !important;
-  box-shadow: none !important;
 }
 
-.mobile-quick-actions a {
-  border-radius: 0 !important;
+.story-contact-active .story-contact-step > section > div {
+  max-width: 1180px;
+  padding-inline: 32px;
 }
 
-.mobile-quick-specs {
-  border: 1px solid var(--editorial-ink) !important;
-  background: var(--editorial-acid) !important;
-  color: var(--editorial-ink) !important;
+.contact-direct-email {
+  display: grid;
+  gap: 4px;
+  margin-top: 24px;
+  border: 1px solid var(--editorial-ink);
+  padding: 14px 16px;
+  background: var(--editorial-acid);
+  color: var(--editorial-ink);
 }
 
-.mobile-quick-contact {
-  border: 1px solid var(--editorial-ink) !important;
-  background: var(--editorial-pink) !important;
-  color: var(--editorial-ink) !important;
+.contact-direct-email span {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-@media (max-width: 1023px) {
-  .story-layout {
-    grid-template-columns: minmax(320px, 0.9fr) minmax(300px, 1.1fr);
-  }
+.contact-direct-email strong {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.story-contact-active .story-contact-step form {
+  min-height: 0;
+}
+
+.story-pdf-viewer {
+  min-height: 260px;
+  background: var(--editorial-paper);
+}
+
+.story-pdf-heading {
+  border-bottom: 1px solid var(--editorial-ink);
+}
+
+.story-pdf-description {
+  margin: 18px 16px 8px;
+  color: #625a64;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.story-pdf-frame {
+  display: none;
 }
 
 @media (max-width: 767px) {
-  .story-layout {
-    display: block;
+  .story-contact-active .story-contact-step > section {
+    min-height: calc(100vh - 64px);
+    align-items: start;
+    padding: 28px 0 48px;
   }
 
-  .story-visual {
-    top: 64px;
-    height: 36vh;
-    min-height: 250px;
-    border-right: 0;
-    border-bottom: 1px solid var(--editorial-ink);
-  }
-
-  .story-visual::after {
-    inset: 8px;
-  }
-
-  .story-device {
-    width: 54%;
-  }
-
-  .story-device img {
-    width: 68%;
-  }
-
-  .story-metric strong {
-    font-size: 16px;
-  }
-
-  .story-step {
-    min-height: 64vh;
-    justify-content: flex-end;
-    padding: 48px 20px;
-  }
-
-  .story-step h2 {
-    font-size: clamp(38px, 12vw, 58px);
-  }
-
-  .story-card-grid,
-  .story-highlight-grid,
-  .story-document-grid,
-  .story-usage-list {
+  .story-contact-active .story-contact-step > section > div {
+    display: grid;
     grid-template-columns: 1fr;
+    gap: 20px;
+    padding-inline: 16px;
   }
 
-  .story-spec-list {
-    max-height: 42vh;
+  .story-contact-active .story-contact-step h2 {
+    font-size: 38px;
   }
 
-  .story-contact-active .story-contact-step {
-    padding: 0;
+  .story-contact-active .story-contact-step p {
+    margin-top: 10px;
+  }
+
+  .contact-direct-email {
+    margin-top: 14px;
   }
 
   .story-contact-active .story-contact-step form {
-    box-shadow: 6px 6px 0 var(--editorial-purple);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    box-shadow: 5px 5px 0 var(--editorial-purple);
+  }
+
+  .story-contact-active .story-contact-step form > .sm\:col-span-2 {
+    grid-column: 1;
+  }
+
+  .story-contact-active .form-input {
+    min-height: 52px;
+  }
+
+  textarea.story-contact-active,
+  .story-contact-active textarea.form-input {
+    min-height: 112px;
+  }
+
+  .story-contact-active .button-primary {
+    width: 100%;
+  }
+
+  .story-pdf-viewer {
+    min-height: 0;
+  }
+
+  .story-pdf-heading {
+    min-height: 74px;
+  }
+
+  .story-pdf-description {
+    margin: 14px;
+  }
+
+  .story-pdf-actions {
+    grid-template-columns: 1fr;
   }
 }

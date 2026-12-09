@@ -120,14 +120,10 @@ export default function ScrollytellingSection() {
             {currentPdf && (
               <div className="story-pdf-viewer">
                 <div className="story-pdf-heading">
-                  <span>{String(activePdf + 1).padStart(2, '0')} / {String(pdfDocuments.length).padStart(2, '0')}</span>
+                  <span>PDF / {String(activePdf + 1).padStart(2, '0')} z {pdfDocuments.length}</span>
                   <h3>{currentPdf.title}</h3>
                 </div>
-                <iframe
-                  className="story-pdf-frame"
-                  src={`${currentPdf.href}#toolbar=0&navpanes=0&view=FitH`}
-                  title={currentPdf.title}
-                />
+                <p className="story-pdf-description">{currentPdf.description}</p>
                 <div className="story-pdf-actions">
                   <a href={currentPdf.href} download>
                     Stáhnout PDF <span aria-hidden="true">↓</span>

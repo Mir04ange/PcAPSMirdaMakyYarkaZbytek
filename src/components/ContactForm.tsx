@@ -69,8 +69,12 @@ export default function ContactForm() {
           <div>
             <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl">Kontakt a poptávka</h2>
             <p className="mt-5 max-w-md leading-7 text-slate-400">
-              Vyplňte formulář a odešlete poptávku.
+              Vyplňte údaje a odešlete poptávku.
             </p>
+            <a className="contact-direct-email" href="mailto:blemir02@gasos-ro.cz">
+              <span>E-mail</span>
+              <strong>blemir02@gasos-ro.cz</strong>
+            </a>
           </div>
           <form className="card grid gap-5 sm:grid-cols-2" onSubmit={handleSubmit}>
             <div className="form-trap" aria-hidden="true">
