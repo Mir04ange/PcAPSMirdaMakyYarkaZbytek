@@ -51,8 +51,9 @@ export default function Header() {
   return (
     <header className="site-header sticky top-0 z-50 border-b border-white/10 bg-[#111214]/95 backdrop-blur">
       <nav className="page-shell flex h-16 items-center justify-between" aria-label="Hlavní navigace">
-        <a href="#uvod" className="max-w-[65%] text-sm font-extrabold tracking-tight text-white sm:text-base">
-          MSI Cubi 5 <span className="text-[#ff1493]">1M-496EU</span>
+        <a href="#uvod" className="brand-lockup max-w-[65%] text-sm font-extrabold tracking-tight text-white sm:text-base">
+          <span className="brand-mark" aria-hidden="true">M</span>
+          <span>MSI CUBI 5 <small>1M-496EU</small></span>
         </a>
         <button
           type="button"

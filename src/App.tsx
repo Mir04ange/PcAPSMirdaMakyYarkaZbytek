@@ -12,6 +12,7 @@ import Footer from './components/Footer'
 export default function App() {
   return (
     <>
+      <a className="skip-link" href="#main-content">Přejít na obsah</a>
       <Header />
       <main id="main-content">
         <HeroSection />

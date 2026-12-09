@@ -5,8 +5,8 @@ export default function BenefitsSection() {
     <section id="vyhody" className="scroll-mt-20 py-20">
       <div className="page-shell">
         <div className="section-heading">
-          <p className="eyebrow">Konstruktivní vlastnosti</p>
-          <h2>Hlavní výhody</h2>
+          <p className="eyebrow">01 / Vlastnosti</p>
+          <h2>Co přináší denní služba</h2>
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {benefits.map((benefit, index) => (
