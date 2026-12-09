@@ -16,15 +16,7 @@ export default function App() {
       <a className="skip-link" href="#main-content">Přejít na obsah</a>
       <Header />
       <main id="main-content">
-        <HeroSection />
         <ScrollytellingSection />
-        <BenefitsSection />
-        <UsageSection />
-        <SpecificationsTable />
-        <PortsSection />
-        <PerformanceSection />
-        <DownloadsSection />
-        <ContactForm />
       </main>
       <Footer />
       <nav className="mobile-quick-actions" aria-label="Rychlé odkazy">
