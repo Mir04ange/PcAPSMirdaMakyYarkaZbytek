@@ -4,7 +4,6 @@ export default function PerformanceSection() {
       <div className="page-shell">
         <div className="grid gap-8 rounded-3xl border border-white/10 bg-gradient-to-br from-[#1b1c20] to-[#141519] p-6 sm:p-10 lg:grid-cols-[.8fr_1.2fr]">
           <div>
-            <p className="eyebrow">03 / Výkon</p>
             <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl">Výkon pro každodenní práci</h2>
           </div>
           <div className="space-y-5 text-base leading-7 text-slate-300">

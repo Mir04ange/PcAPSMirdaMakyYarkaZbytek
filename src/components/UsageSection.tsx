@@ -5,7 +5,6 @@ export default function UsageSection() {
     <section id="pouziti" className="scroll-mt-20 border-y border-white/10 bg-[#16171a] py-20">
       <div className="page-shell grid gap-10 lg:grid-cols-[.75fr_1.25fr]">
         <div>
-          <p className="eyebrow">02 / Nasazení</p>
           <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl">Malý počítač. Jasná role.</h2>
         </div>
         <ul className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2">

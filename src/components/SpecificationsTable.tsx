@@ -5,7 +5,6 @@ export default function SpecificationsTable() {
     <section id="specifikace" className="scroll-mt-20 py-20">
       <div className="page-shell">
         <div className="section-heading">
-          <p className="eyebrow">Přehled parametrů</p>
           <h2>Technické specifikace</h2>
         </div>
         <div className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-[#17181b]">

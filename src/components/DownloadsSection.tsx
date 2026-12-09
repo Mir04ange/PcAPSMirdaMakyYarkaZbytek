@@ -5,7 +5,6 @@ export default function DownloadsSection() {
     <section id="dokumenty" className="scroll-mt-20 border-y border-white/10 bg-[#16171a] py-20">
       <div className="page-shell">
         <div className="section-heading">
-          <p className="eyebrow">Materiály k produktu</p>
           <h2>Dokumenty ke stažení</h2>
         </div>
         <div className="mt-10 grid gap-4 md:grid-cols-2">

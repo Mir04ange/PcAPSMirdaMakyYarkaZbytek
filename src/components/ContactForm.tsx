@@ -67,7 +67,6 @@ export default function ContactForm() {
       <div className="page-shell">
         <div className="grid gap-10 lg:grid-cols-[.65fr_1.35fr]">
           <div>
-            <p className="eyebrow">Poptávka</p>
             <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl">Kontakt a poptávka</h2>
             <p className="mt-5 max-w-md leading-7 text-slate-400">
               Vyplňte formulář a odešlete jej. Zpráva se pošle na{' '}

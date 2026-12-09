@@ -5,7 +5,6 @@ export default function PortsSection() {
     <section id="konektory" className="scroll-mt-20 border-y border-white/10 bg-[#16171a] py-20">
       <div className="page-shell">
         <div className="section-heading">
-          <p className="eyebrow">Rozhraní</p>
           <h2>Přehled konektorů</h2>
         </div>
         <div className="mt-10 grid gap-4 md:grid-cols-2">

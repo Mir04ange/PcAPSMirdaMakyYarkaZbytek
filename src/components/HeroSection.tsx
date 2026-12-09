@@ -6,7 +6,6 @@ export default function HeroSection() {
     <section id="uvod" className="hero-section scroll-mt-20">
       <div className="hero-content page-shell">
         <div className="hero-copy">
-          <p className="hero-kicker">MSI / Mini PC / 2026</p>
           <h1>
             {product.heroTitle}
           </h1>
