@@ -8,6 +8,9 @@ const storyLabels = ['Úvod', 'Výhody', 'Použití', 'Specifikace', 'Konektory'
 
 export default function ScrollytellingSection() {
   const [activeChapter, setActiveChapter] = useState(0)
+  const pdfDocuments = documents.filter((document) => document.fileType === 'PDF' && document.available && document.href)
+  const [activePdf, setActivePdf] = useState(0)
+  const currentPdf = pdfDocuments[activePdf]
 
   useEffect(() => {
     const observers: IntersectionObserver[] = []
@@ -38,8 +41,6 @@ export default function ScrollytellingSection() {
             <span>{String(activeChapter + 1).padStart(2, '0')} / {String(storyLabels.length).padStart(2, '0')}</span>
           </div>
           <div className={`story-device story-device-${activeChapter + 1}`}>
-            <span className="story-orbit orbit-one" />
-            <span className="story-orbit orbit-two" />
             <img src={heroImage} alt="MSI Cubi 5 Mini PC" />
           </div>
           <div className="story-metric">
@@ -84,6 +85,13 @@ export default function ScrollytellingSection() {
                 <div key={specification.parameter}><dt>{specification.parameter}</dt><dd>{specification.value}</dd></div>
               ))}
             </dl>
+            <button
+              type="button"
+              className="story-fullscreen-button"
+              onClick={() => document.getElementById('specifikace')?.requestFullscreen?.()}
+            >
+              Zobrazit tabulku na celé obrazovce
+            </button>
           </article>
 
           <article className={`story-step story-step-content ${activeChapter === 4 ? 'is-active' : ''}`} data-story-step="4">
@@ -109,21 +117,42 @@ export default function ScrollytellingSection() {
           <article id="dokumenty" className={`story-step story-step-content ${activeChapter === 6 ? 'is-active' : ''}`} data-story-step="6">
             <span className="story-step-index">07 / Dokumenty</span>
             <h2>Dokumenty ke stažení</h2>
-            <div className="story-document-grid">
-              {documents.map((document) => (
-                <div key={document.title}>
-                  <span className="story-document-type">{document.fileType}</span>
-                  <h3>{document.title}</h3>
-                  <p>{document.description}</p>
-                  {document.available && document.href ? (
-                    <div className="story-document-actions">
-                      {document.fileType === 'PDF' && <a href={document.href} target="_blank" rel="noreferrer">Otevřít PDF</a>}
-                      <a href={document.href} {...(document.external ? { target: '_blank', rel: 'noreferrer' } : { download: true })}>{document.external ? 'Podpora MSI' : 'Stáhnout'}</a>
-                    </div>
-                  ) : <span className="story-document-unavailable">Nedostupný oficiální soubor</span>}
+            {currentPdf && (
+              <div className="story-pdf-viewer">
+                <div className="story-pdf-heading">
+                  <span>{String(activePdf + 1).padStart(2, '0')} / {String(pdfDocuments.length).padStart(2, '0')}</span>
+                  <h3>{currentPdf.title}</h3>
                 </div>
-              ))}
-            </div>
+                <iframe
+                  className="story-pdf-frame"
+                  src={`${currentPdf.href}#toolbar=0&navpanes=0&view=FitH`}
+                  title={currentPdf.title}
+                />
+                <div className="story-pdf-actions">
+                  <a href={currentPdf.href} download>
+                    Stáhnout PDF <span aria-hidden="true">↓</span>
+                  </a>
+                  {activePdf < pdfDocuments.length - 1 ? (
+                    <button type="button" onClick={() => setActivePdf((index) => index + 1)}>
+                      Další dokument <span aria-hidden="true">→</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => document.querySelector('.story-contact-step')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                    >
+                      Přejít na formulář <span aria-hidden="true">→</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => document.querySelector('.story-pdf-viewer')?.requestFullscreen?.()}
+                  >
+                    Celá obrazovka
+                  </button>
+                </div>
+              </div>
+            )}
           </article>
 
           <article className={`story-step story-step-content story-contact-step ${activeChapter === 7 ? 'is-active' : ''}`} data-story-step="7">

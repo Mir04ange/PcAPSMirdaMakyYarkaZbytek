@@ -69,25 +69,28 @@ export default function ContactForm() {
           <div>
             <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl">Kontakt a poptávka</h2>
             <p className="mt-5 max-w-md leading-7 text-slate-400">
-              Vyplňte formulář a odešlete jej. Zpráva se pošle na{' '}
-              <a className="contact-email underline underline-offset-4" href="mailto:blemir02@gasos-ro.cz">
-                blemir02@gasos-ro.cz
-              </a>
-              {' '}přes zabezpečenou formulářovou službu. E-mailovou aplikaci není potřeba otevírat.
+              Vyplňte formulář a odešlete poptávku.
             </p>
+            <button
+              type="button"
+              className="story-fullscreen-button mt-5"
+              onClick={() => document.getElementById('kontakt')?.requestFullscreen?.()}
+            >
+              Vyplnit formulář na celé obrazovce
+            </button>
           </div>
-          <form className="card grid gap-5 sm:grid-cols-2" onSubmit={handleSubmit} noValidate>
+          <form className="card grid gap-5 sm:grid-cols-2" onSubmit={handleSubmit}>
             <div className="form-trap" aria-hidden="true">
               <label htmlFor="website">Nevyplňujte toto pole</label>
               <input id="website" name="_honey" type="text" tabIndex={-1} autoComplete="off" />
             </div>
             <div>
               <label className="form-label" htmlFor="name">Jméno</label>
-              <input className="form-input" id="name" name="name" type="text" autoComplete="name" />
+              <input className="form-input" id="name" name="name" type="text" autoComplete="name" required />
             </div>
             <div>
               <label className="form-label" htmlFor="email">E-mail</label>
-              <input className="form-input" id="email" name="email" type="email" autoComplete="email" />
+              <input className="form-input" id="email" name="email" type="email" autoComplete="email" required />
             </div>
             <div>
               <label className="form-label" htmlFor="phone">Telefon</label>
@@ -99,11 +102,11 @@ export default function ContactForm() {
             </div>
             <div className="sm:col-span-2">
               <label className="form-label" htmlFor="message">Zpráva</label>
-              <textarea className="form-input min-h-32 resize-y" id="message" name="message" />
+              <textarea className="form-input min-h-32 resize-y" id="message" name="message" required />
             </div>
             <div className="sm:col-span-2">
               <label className="form-consent flex items-start gap-3 text-sm leading-6">
-                <input className="mt-1 h-4 w-4" name="consent" type="checkbox" />
+                <input className="mt-1 h-4 w-4" name="consent" type="checkbox" required />
                 Souhlasím se zpracováním osobních údajů pro vyřízení poptávky prostřednictvím formulářové služby FormSubmit.
               </label>
             </div>
