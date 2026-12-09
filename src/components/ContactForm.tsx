@@ -70,7 +70,7 @@ export default function ContactForm() {
             <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl">Kontakt a poptávka</h2>
             <p className="mt-5 max-w-md leading-7 text-slate-400">
               Vyplňte formulář a odešlete jej. Zpráva se pošle na{' '}
-              <a className="text-[#ff69b4] underline underline-offset-4" href="mailto:blemir02@gasos-ro.cz">
+              <a className="contact-email underline underline-offset-4" href="mailto:blemir02@gasos-ro.cz">
                 blemir02@gasos-ro.cz
               </a>
               {' '}přes zabezpečenou formulářovou službu. E-mailovou aplikaci není potřeba otevírat.
@@ -102,8 +102,8 @@ export default function ContactForm() {
               <textarea className="form-input min-h-32 resize-y" id="message" name="message" />
             </div>
             <div className="sm:col-span-2">
-              <label className="flex items-start gap-3 text-sm leading-6 text-slate-300">
-                <input className="mt-1 h-4 w-4 accent-[#ff1493]" name="consent" type="checkbox" />
+              <label className="form-consent flex items-start gap-3 text-sm leading-6">
+                <input className="mt-1 h-4 w-4" name="consent" type="checkbox" />
                 Souhlasím se zpracováním osobních údajů pro vyřízení poptávky prostřednictvím formulářové služby FormSubmit.
               </label>
             </div>
@@ -112,12 +112,12 @@ export default function ContactForm() {
                 {status === 'sending' ? 'Odesílám…' : 'Odeslat poptávku'}
               </button>
               {status === 'sent' && (
-                <p className="mt-4 rounded-lg border border-[#ff69b4]/30 bg-[#ff1493]/10 px-4 py-3 text-sm text-[#ff69b4]" role="status">
+                <p className="form-feedback mt-4 px-4 py-3 text-sm" role="status">
                   Poptávka byla úspěšně odeslána. Děkujeme.
                 </p>
               )}
               {status === 'error' && (
-                <p className="mt-4 rounded-lg border border-[#ff69b4]/30 bg-[#ff1493]/10 px-4 py-3 text-sm text-[#ff69b4]" role="alert">
+                <p className="form-feedback mt-4 px-4 py-3 text-sm" role="alert">
                   {submissionError} Můžete napsat přímo na{' '}
                   <a className="font-bold underline underline-offset-2" href="mailto:blemir02@gasos-ro.cz">
                     blemir02@gasos-ro.cz

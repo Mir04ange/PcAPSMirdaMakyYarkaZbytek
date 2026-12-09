@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#0d0e10]">
+    <footer className="site-footer">
       <div className="page-shell py-10">
         <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-start">
           <div>

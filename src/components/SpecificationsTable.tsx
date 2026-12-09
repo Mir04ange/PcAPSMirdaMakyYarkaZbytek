@@ -7,7 +7,7 @@ export default function SpecificationsTable() {
         <div className="section-heading">
           <h2>Technické specifikace</h2>
         </div>
-        <div className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-[#17181b]">
+        <div className="spec-table-shell mt-10 overflow-hidden">
           <table className="spec-table w-full border-collapse text-left">
             <thead>
               <tr>

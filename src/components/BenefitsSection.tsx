@@ -11,7 +11,7 @@ export default function BenefitsSection() {
           {benefits.map((benefit, index) => (
             <article key={benefit.title} className="card min-h-44">
               <div className="mb-5 flex items-center gap-3">
-                <span className="grid h-8 w-8 place-items-center rounded-full border border-[#ff1493]/40 text-xs font-bold text-[#ff69b4]">
+                <span className="benefit-index grid h-8 w-8 place-items-center rounded-full text-xs font-bold">
                   {String(index + 1).padStart(2, '0')}
                 </span>
               </div>

@@ -49,7 +49,7 @@ export default function Header() {
   }, [])
 
   return (
-    <header className="site-header sticky top-0 z-50 border-b border-white/10 bg-[#111214]/95 backdrop-blur">
+    <header className="site-header sticky top-0 z-50 backdrop-blur">
       <nav className="page-shell flex h-16 items-center justify-between" aria-label="Hlavní navigace">
         <a href="#uvod" className="brand-lockup max-w-[65%] text-sm font-extrabold tracking-tight text-white sm:text-base">
           <span className="brand-mark" aria-hidden="true">M</span>
@@ -71,7 +71,7 @@ export default function Header() {
         </button>
         <div
           id="primary-navigation"
-          className={`mobile-nav ${open ? 'flex is-open' : 'hidden'} absolute left-0 right-0 top-16 flex-col border-b border-white/10 bg-[#111214] px-5 py-4 md:static md:flex md:w-auto md:flex-row md:items-center md:border-0 md:bg-transparent md:p-0`}
+          className={`mobile-nav ${open ? 'flex is-open' : 'hidden'} absolute left-0 right-0 top-16 flex-col px-5 py-4 md:static md:flex md:w-auto md:flex-row md:items-center md:border-0 md:bg-transparent md:p-0`}
         >
           {links.map((link) => (
             <a
