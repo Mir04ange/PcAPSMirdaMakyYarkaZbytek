@@ -8,6 +8,7 @@ import PerformanceSection from './components/PerformanceSection'
 import DownloadsSection from './components/DownloadsSection'
 import ContactForm from './components/ContactForm'
 import Footer from './components/Footer'
+import ScrollytellingSection from './components/ScrollytellingSection'
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
       <Header />
       <main id="main-content">
         <HeroSection />
+        <ScrollytellingSection />
         <BenefitsSection />
         <UsageSection />
         <SpecificationsTable />
