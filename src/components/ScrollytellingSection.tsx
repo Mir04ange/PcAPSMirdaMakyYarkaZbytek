@@ -33,7 +33,7 @@ export default function ScrollytellingSection() {
   }, [])
 
   return (
-    <section id="pribeh" className="story-section" aria-label="Kompletní příběh produktu">
+    <section id="pribeh" className={`story-section ${activeChapter === 7 ? 'story-contact-active' : ''}`} aria-label="Kompletní příběh produktu">
       <div className="story-layout page-shell">
         <div className="story-visual" aria-live="polite">
           <div className="story-visual-top">
@@ -50,7 +50,7 @@ export default function ScrollytellingSection() {
         </div>
 
         <div className="story-steps">
-          <article className={`story-step story-step-content ${activeChapter === 0 ? 'is-active' : ''}`} data-story-step="0">
+          <article id="uvod" className={`story-step story-step-content ${activeChapter === 0 ? 'is-active' : ''}`} data-story-step="0">
             <span className="story-step-index">01 / Úvod</span>
             <h2>{product.heroTitle}</h2>
             <p>{product.heroSubtitle}</p>
@@ -59,7 +59,7 @@ export default function ScrollytellingSection() {
             </div>
           </article>
 
-          <article className={`story-step story-step-content ${activeChapter === 1 ? 'is-active' : ''}`} data-story-step="1">
+          <article id="vyhody" className={`story-step story-step-content ${activeChapter === 1 ? 'is-active' : ''}`} data-story-step="1">
             <span className="story-step-index">02 / Výhody</span>
             <h2>Co přináší denní práce</h2>
             <div className="story-card-grid">
@@ -69,7 +69,7 @@ export default function ScrollytellingSection() {
             </div>
           </article>
 
-          <article className={`story-step story-step-content ${activeChapter === 2 ? 'is-active' : ''}`} data-story-step="2">
+          <article id="pouziti" className={`story-step story-step-content ${activeChapter === 2 ? 'is-active' : ''}`} data-story-step="2">
             <span className="story-step-index">03 / Použití</span>
             <h2>Malý počítač. Jasná role.</h2>
             <ul className="story-usage-list">
@@ -94,7 +94,7 @@ export default function ScrollytellingSection() {
             </button>
           </article>
 
-          <article className={`story-step story-step-content ${activeChapter === 4 ? 'is-active' : ''}`} data-story-step="4">
+          <article id="konektory" className={`story-step story-step-content ${activeChapter === 4 ? 'is-active' : ''}`} data-story-step="4">
             <span className="story-step-index">05 / Konektory</span>
             <h2>Přehled konektorů</h2>
             <div className="story-card-grid story-port-grid">
@@ -144,18 +144,12 @@ export default function ScrollytellingSection() {
                       Přejít na formulář <span aria-hidden="true">→</span>
                     </button>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => document.querySelector('.story-pdf-viewer')?.requestFullscreen?.()}
-                  >
-                    Celá obrazovka
-                  </button>
                 </div>
               </div>
             )}
           </article>
 
-          <article className={`story-step story-step-content story-contact-step ${activeChapter === 7 ? 'is-active' : ''}`} data-story-step="7">
+          <article id="kontakt" className={`story-step story-step-content story-contact-step ${activeChapter === 7 ? 'is-active' : ''}`} data-story-step="7">
             <ContactForm />
           </article>
         </div>

@@ -71,13 +71,6 @@ export default function ContactForm() {
             <p className="mt-5 max-w-md leading-7 text-slate-400">
               Vyplňte formulář a odešlete poptávku.
             </p>
-            <button
-              type="button"
-              className="story-fullscreen-button mt-5"
-              onClick={() => document.getElementById('kontakt')?.requestFullscreen?.()}
-            >
-              Vyplnit formulář na celé obrazovce
-            </button>
           </div>
           <form className="card grid gap-5 sm:grid-cols-2" onSubmit={handleSubmit}>
             <div className="form-trap" aria-hidden="true">
